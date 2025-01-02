@@ -37,6 +37,8 @@ func (p *Parser) parseValue() (interface{}, error) {
 	switch p.text[p.pos] {
 	case '{':
 		return p.parseObject()
+	case '[':
+		return p.parseArray()
 	case '\'', '"':
 		return p.parseString()
 	case 't':
@@ -106,6 +108,38 @@ func (p *Parser) parseObject() (map[string]interface{}, error) {
 			continue
 		} else {
 			return nil, fmt.Errorf("Expected ',' or '}' at position %d", p.pos)
+		}
+	}
+}
+
+func (p *Parser) parseArray() ([]interface{}, error) {
+	result := make([]interface{}, 0)
+	p.pos++ // skip '['
+
+	for {
+		p.skipWhitespace()
+		if p.pos >= p.length {
+			return nil, fmt.Errorf("Reached to end of input while parsing array")
+		}
+
+		if p.text[p.pos] == ']' {
+			p.pos++
+			return result, nil
+		}
+
+		value, err := p.parseValue()
+		if err != nil {
+			return nil, fmt.Errorf("Error while parsing array: %v", err)
+		}
+		result = append(result, value)
+
+		p.skipWhitespace()
+		if p.pos >= p.length {
+			return nil, fmt.Errorf("Reached to end of input while parsing array")
+		}
+
+		if p.text[p.pos] == ',' {
+			p.pos++
 		}
 	}
 }
@@ -187,6 +221,18 @@ func main() {
 		"{unterminated2:",
 		"{}",
 		"{age:30,bmi:-9}",
+		`{version:'1.0.0',products:[
+		{id:1,name:'4K monitor',price:555},
+		{id:20,name:'awesome keyboard',price:90}],currency:'$'}`,
+		"{item:[1,2,3]}",
+		`{arraymanyspace:[        "one",           "two"
+		]}`,
+		"{emptyarray:[]}",
+		"{emptyarray2:[                  ]}",
+		`{root:[[[0,1,2], [{key:"value"}]], ["hey"]]}`,
+		"{withoutopen:  ]}",
+		"{unterminated3: [}",
+		"{unterminated4: [",
 	}
 	for i, s := range js_obj_strs {
 		p := NewParser(s)
