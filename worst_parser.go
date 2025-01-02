@@ -96,18 +96,14 @@ func (p *Parser) parseObject() (map[string]interface{}, error) {
 			return nil, fmt.Errorf("Error while parsing object: %v", err)
 		}
 		result[key] = value
+
 		p.skipWhitespace()
 		if p.pos >= p.length {
 			return nil, fmt.Errorf("Reached end of input while parsing object")
 		}
-		if p.text[p.pos] == '}' {
+
+		if p.text[p.pos] == ',' {
 			p.pos++
-			return result, nil
-		} else if p.text[p.pos] == ',' {
-			p.pos++
-			continue
-		} else {
-			return nil, fmt.Errorf("Expected ',' or '}' at position %d", p.pos)
 		}
 	}
 }
@@ -199,7 +195,7 @@ func (p *Parser) matchKeywordASCII(keyword string) bool {
 	}
 
 	for i, c := range keyword {
-		if p.text[p.pos+i] != rune(c) {
+		if p.text[p.pos+i] != c {
 			return false
 		}
 	}
