@@ -29,6 +29,9 @@ func (p *Parser) skipWhitespace() {
 
 func (p *Parser) parseValue() (interface{}, error) {
 	p.skipWhitespace()
+	if p.pos >= p.length {
+		return nil, fmt.Errorf("Unexpected end of input at position %d", p.pos)
+	}
 
 	switch p.text[p.pos] {
 	case '{':
@@ -130,7 +133,7 @@ func (p *Parser) parseString() (string, error) {
 }
 
 func (p *Parser) matchKeywordASCII(keyword string) bool {
-	if p.pos + len(keyword) > p.length {
+	if p.pos+len(keyword) > p.length {
 		return false
 	}
 
