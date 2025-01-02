@@ -33,14 +33,26 @@ func (p *Parser) parseValue() (interface{}, error) {
 	switch p.text[p.pos] {
 	case '{':
 		return p.parseObject()
-	case '\'':
-	case '"':
+	case '\'', '"':
 		return p.parseString()
-	default:
-		return p.parseIdentifier()
+	case 't':
+		if p.matchKeywordASCII("true") {
+			p.pos += 4
+			return true, nil
+		}
+	case 'f':
+		if p.matchKeywordASCII("false") {
+			p.pos += 5
+			return false, nil
+		}
+	case 'n':
+		if p.matchKeywordASCII("null") {
+			p.pos += 4
+			return nil, nil
+		}
 	}
 
-	return nil, nil
+	return p.parseIdentifier()
 }
 
 func (p *Parser) parseObject() (map[string]interface{}, error) {
@@ -117,12 +129,33 @@ func (p *Parser) parseString() (string, error) {
 	return "", fmt.Errorf("Unterminated string at position %d", p.pos)
 }
 
+func (p *Parser) matchKeywordASCII(keyword string) bool {
+	if p.pos + len(keyword) > p.length {
+		return false
+	}
+
+	for i, c := range keyword {
+		if p.text[p.pos+i] != rune(c) {
+			return false
+		}
+	}
+
+	return true
+}
+
 func main() {
 	js_obj_strs := []string{
 		"{key1:\"hello world\"}",
+		"{singlequote:'hello world'}",
+		"{escape:\"He said \\\"Hello!\\\"\"}",
+		"{escape2:'What\\'s up?'}",
+		"{novalue:null}",
 		"{parent:{child:\"hello world\"}}",
+		"{boolvalue1:true,boolvalue2:false}",
 		" { manyspaces:                               \"hello world\"  }",
 		"{unterminated",
+		"{unterminated2:",
+		"{}",
 	}
 	for i, s := range js_obj_strs {
 		p := NewParser(s)
