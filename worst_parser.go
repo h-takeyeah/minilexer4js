@@ -64,7 +64,7 @@ func (p *Parser) parseObject() (map[string]interface{}, error) {
 		}
 		p.pos++
 
-		value, err := p.parseString()
+		value, err := p.parseValue()
 		if err != nil {
 			return nil, err
 		}
@@ -124,11 +124,12 @@ func main() {
 		" { manyspaces:                               \"hello world\"  }",
 		"{unterminated",
 	}
-	for _, s := range js_obj_strs {
+	for i, s := range js_obj_strs {
 		p := NewParser(s)
 		tokens, err := p.Parse()
 		if err != nil {
-			panic(err)
+			fmt.Printf("failed to parse item%d: %v\n", i, err)
+			continue
 		}
 		fmt.Printf("%+v\n", tokens)
 	}
