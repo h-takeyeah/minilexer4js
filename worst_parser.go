@@ -62,7 +62,7 @@ func (p *Parser) parseValue() (interface{}, error) {
 		return p.parseNumber()
 	}
 
-	return p.parseIdentifier()
+	return nil, fmt.Errorf("Invalid syntax at position %d", p.pos)
 }
 
 func (p *Parser) parseObject() (map[string]interface{}, error) {
