@@ -67,6 +67,11 @@ func (p *Parser) parseObject() (map[string]interface{}, error) {
 		if p.pos >= p.length {
 			return nil, fmt.Errorf("Unterminated object at position %d", p.pos)
 		}
+		if p.text[p.pos] == '}' {
+			p.pos++
+			return result, nil
+		}
+
 		key, err := p.parseIdentifier()
 		if err != nil {
 			return nil, err
