@@ -175,14 +175,14 @@ func (p *Parser) matchKeywordASCII(keyword string) bool {
 
 func main() {
 	js_obj_strs := []string{
-		"{key1:\"hello world\"}",
+		`{key1:"hello world"}`,
 		"{singlequote:'hello world'}",
-		"{escape:\"He said \\\"Hello!\\\"\"}",
-		"{escape2:'What\\'s up?'}",
+		`{escape:"He said \"Hello!\""}`,
+		`{escape2:'What\'s up?'}`,
 		"{novalue:null}",
-		"{parent:{child:\"hello world\"}}",
+		`{parent:{child:"hello world"}}`,
 		"{boolvalue1:true,boolvalue2:false}",
-		" { manyspaces:                               \"hello world\"  }",
+		` { manyspaces:                               "hello world"  }`,
 		"{unterminated",
 		"{unterminated2:",
 		"{}",
