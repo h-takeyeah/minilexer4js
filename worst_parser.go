@@ -31,7 +31,7 @@ func (p *Parser) skipWhitespace() {
 func (p *Parser) parseValue() (interface{}, error) {
 	p.skipWhitespace()
 	if p.pos >= p.length {
-		return nil, fmt.Errorf("Unexpected end of input at position %d", p.pos)
+		return nil, fmt.Errorf("Unexpected end of input")
 	}
 
 	switch p.text[p.pos] {
@@ -72,7 +72,7 @@ func (p *Parser) parseObject() (map[string]interface{}, error) {
 	for {
 		p.skipWhitespace()
 		if p.pos >= p.length {
-			return nil, fmt.Errorf("Unterminated object at position %d", p.pos)
+			return nil, fmt.Errorf("Reached end of input while parsing object")
 		}
 		if p.text[p.pos] == '}' {
 			p.pos++
@@ -93,12 +93,12 @@ func (p *Parser) parseObject() (map[string]interface{}, error) {
 
 		value, err := p.parseValue()
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("Error while parsing object: %v", err)
 		}
 		result[key] = value
 		p.skipWhitespace()
 		if p.pos >= p.length {
-			return nil, fmt.Errorf("Unterminated object at position %d", p.pos)
+			return nil, fmt.Errorf("Reached end of input while parsing object")
 		}
 		if p.text[p.pos] == '}' {
 			p.pos++
