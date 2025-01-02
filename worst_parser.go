@@ -4,6 +4,7 @@ package main
 
 import (
 	"fmt"
+	"strconv"
 	"unicode"
 )
 
@@ -53,6 +54,10 @@ func (p *Parser) parseValue() (interface{}, error) {
 			p.pos += 4
 			return nil, nil
 		}
+	}
+
+	if unicode.IsDigit(p.text[p.pos]) || p.text[p.pos] == '-' {
+		return p.parseNumber()
 	}
 
 	return p.parseIdentifier()
@@ -137,6 +142,23 @@ func (p *Parser) parseString() (string, error) {
 	return "", fmt.Errorf("Unterminated string at position %d", p.pos)
 }
 
+func (p *Parser) parseNumber() (int64, error) {
+	start := p.pos
+	for p.pos < p.length {
+		// TODO: float
+		if !unicode.IsDigit(p.text[p.pos]) && p.text[p.pos] != '-' {
+			break
+		}
+		p.pos++
+	}
+	num_str := string(p.text[start:p.pos])
+	num, err := strconv.ParseInt(num_str, 10, 64)
+	if err != nil {
+		return 0, fmt.Errorf("%v at position %d", err, start)
+	}
+	return num, nil
+}
+
 func (p *Parser) matchKeywordASCII(keyword string) bool {
 	if p.pos+len(keyword) > p.length {
 		return false
@@ -164,6 +186,7 @@ func main() {
 		"{unterminated",
 		"{unterminated2:",
 		"{}",
+		"{age:30,bmi:-9}",
 	}
 	for i, s := range js_obj_strs {
 		p := NewParser(s)
