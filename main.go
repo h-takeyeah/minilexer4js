@@ -23,6 +23,6 @@ var sourceCodes = []string{
 	`'value'`,
 	"false",
 	"true",
-	"false\n",
-	"true\n",
+	"falseeeeee",
+	"true\naaa",
 }

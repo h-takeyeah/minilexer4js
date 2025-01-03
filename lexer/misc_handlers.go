@@ -10,10 +10,5 @@ func (lex *Lexer) handleBooleanLiteral() Kind {
 		return TRUE
 	}
 
-	// TODO: if fail, continue doing assuming it is identifier
-	// (or hand over everything to identifierNameHandler)
-	if lex.pos < lex.end {
-		lex.advanceN(1) // skip
-	}
-	return UNDETERMINED
+	return IDENTIFIER
 }

@@ -51,6 +51,12 @@ func (lex *Lexer) readNextToken() Kind {
 			return lex.readStringLiteral()
 		case 'f', 't':
 			return lex.handleBooleanLiteral()
+		case '\n', '\r', '\t':
+			lex.advanceN(1)
+			return SKIP
+		default:
+			_ = lex.identifierNameHandler()
+			return IDENTIFIER
 		}
 	}
 

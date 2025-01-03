@@ -4,6 +4,7 @@ import "unicode"
 
 // Returns text of the identifier, minus its first char.
 func (lex *Lexer) identifierNameHandler() string {
+	// Caller guarantees not at EOF, and next byte is ASCII.
 	lex.advanceN(1)
 	afterFirst := lex.pos
 
