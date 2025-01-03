@@ -1,5 +1,5 @@
 TARGET = minilexer
-SRC = minilexer.go
+SRC = main.go
 
 all: build
 
