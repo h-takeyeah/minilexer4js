@@ -54,10 +54,11 @@ func (lex *Lexer) readNextToken() Kind {
 		case '\n', '\r', '\t':
 			lex.advanceN(1)
 			return SKIP
-		default:
-			_ = lex.identifierNameHandler()
-			return IDENTIFIER
 		}
+	}
+
+	if len(lex.identifierNameHandler()) > 0 {
+		return IDENTIFIER
 	}
 
 	// to avoid infinite loop, give up tokenization and just skip it
