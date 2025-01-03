@@ -21,4 +21,8 @@ func main() {
 var sourceCodes = []string{
 	`"value"`,
 	`'value'`,
+	"false",
+	"true",
+	"false\n",
+	"true\n",
 }

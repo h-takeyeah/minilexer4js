@@ -24,6 +24,7 @@ func (lex *Lexer) readStringLiteral() Kind {
 		}
 	}
 
-	// reached to EOF
-	return EOF
+	// maybe unterminated string and just skip
+	lex.advanceN(1)
+	return UNDETERMINED
 }

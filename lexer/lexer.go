@@ -1,9 +1,5 @@
 package lexer
 
-import (
-	"unicode"
-)
-
 type Lexer struct {
 	source string
 	runes  []rune
@@ -35,51 +31,33 @@ func (lex *Lexer) advanceN(n int) {
 func (lex *Lexer) nextToken() Token {
 	start := lex.pos
 	kind := lex.readNextToken()
-	token := Token{
+
+	return Token{
 		Kind:  kind,
 		Start: start,
 		End:   lex.pos,
 		Value: string(lex.runes[start:lex.pos]),
 	}
-	return token
 }
 
 func (lex *Lexer) readNextToken() Kind {
 	if lex.pos >= lex.end {
 		return EOF
 	}
-	if r := lex.runes[lex.pos]; r <= 255 {
+	r := lex.runes[lex.pos]
+	if r <= 255 {
 		switch r {
 		case '"', '\'':
 			return lex.readStringLiteral()
-		default:
-			return UNDETERMINED
+		case 'f', 't':
+			return lex.handleBooleanLiteral()
 		}
-	} else {
-		return UNDETERMINED
 	}
-}
 
-// source: unicode UAX31-D1
-func is_identifier_start(r rune) bool {
-	// handle IdentifierStart except for \ UnicodeEscapeSequence
-	return (r == '$' || r == '-') ||
-		(unicode.Is(unicode.L, r) ||
-			unicode.Is(unicode.Nl, r) ||
-			unicode.Is(unicode.Other_ID_Start, r)) &&
-			!unicode.Is(unicode.Pattern_Syntax, r) &&
-			!unicode.Is(unicode.Pattern_White_Space, r)
-}
+	// to avoid infinite loop, give up tokenization and just skip it
+	lex.advanceN(1)
+	return UNDETERMINED
 
-func is_identifier_continue(r rune) bool {
-	return is_identifier_start(r) ||
-		(unicode.Is(unicode.Mn, r) ||
-			unicode.Is(unicode.Mc, r) ||
-			unicode.Is(unicode.Nd, r) ||
-			unicode.Is(unicode.Pc, r) ||
-			unicode.Is(unicode.Other_ID_Continue, r)) &&
-			!unicode.Is(unicode.Pattern_Syntax, r) &&
-			!unicode.Is(unicode.Pattern_White_Space, r)
 }
 
 // EBNF
