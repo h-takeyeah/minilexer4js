@@ -1,15 +1,15 @@
 TARGET = minilexer
 SRC = main.go
 
-all: build
+default: run
 
-build: $(SRC)
+build:
 	go build -o $(TARGET) $^
 
-run: build
-	@./$(TARGET)
+run:
+	go run $(SRC)
 
 clean:
 	rm -f $(TARGET)
 
-.PHONY: all build run clean
+.PHONY: default build run clean
