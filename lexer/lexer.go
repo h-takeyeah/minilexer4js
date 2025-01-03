@@ -48,8 +48,16 @@ func (lex *Lexer) readNextToken() Kind {
 	if lex.pos >= lex.end {
 		return EOF
 	}
-	// TODO: other types
-	return lex.readStringLiteral()
+	if r := lex.runes[lex.pos]; r <= 255 {
+		switch r {
+		case '"', '\'':
+			return lex.readStringLiteral()
+		default:
+			return UNDETERMINED
+		}
+	} else {
+		return UNDETERMINED
+	}
 }
 
 // source: unicode UAX31-D1

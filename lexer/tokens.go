@@ -5,9 +5,9 @@ import "fmt"
 type Kind int
 
 type Token struct {
-	Kind Kind
+	Kind  Kind
 	Start int
-	End	int
+	End   int
 	Value string
 }
 
@@ -40,7 +40,7 @@ const (
 
 func NewToken(kind Kind, value string) Token {
 	return Token{
-		Kind: kind,
+		Kind:  kind,
 		Value: value,
 	}
 }
@@ -102,4 +102,3 @@ func tokenKindString(kind Kind) string {
 		return fmt.Sprintf("unknown (%d)", kind)
 	}
 }
-

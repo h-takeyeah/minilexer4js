@@ -6,7 +6,7 @@ func (lex *Lexer) readStringLiteral() Kind {
 
 	matched := false
 	var b rune
-	for ;lex.pos < lex.end; lex.advanceN(1) {
+	for ; lex.pos < lex.end; lex.advanceN(1) {
 		if b = lex.runes[lex.pos]; b == quote || b == '\r' || b == '\n' {
 			matched = true
 			break
