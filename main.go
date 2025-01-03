@@ -7,10 +7,18 @@ import (
 )
 
 func main() {
-	input := `"value"`
-	lex := lexer.NewLexer(input)
-	tokens := lexer.Tokenize(&lex)
-	for _, t := range tokens {
-		fmt.Printf("%s\n", t)
+	for _, input := range sourceCodes {
+		fmt.Printf("input[%s]\n---\n", input)
+		lex := lexer.NewLexer(input)
+		tokens := lexer.Tokenize(&lex)
+		for _, t := range tokens {
+			fmt.Printf("%s\n", t)
+		}
+		fmt.Println()
 	}
+}
+
+var sourceCodes = []string{
+	`"value"`,
+	`'value'`,
 }
