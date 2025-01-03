@@ -48,6 +48,8 @@ func NewToken(kind Kind, value string) Token {
 func (t Token) String() string {
 	if t.isOneOfMany(IDENTIFIER, DECIMAL, STRING) {
 		return fmt.Sprintf("%s (%s)", tokenKindString(t.Kind), t.Value)
+	} else if t.Kind == UNDETERMINED {
+		return fmt.Sprintf("falied to consume %q", t.Value)
 	} else {
 		return fmt.Sprintf("%s ()", tokenKindString(t.Kind))
 	}
