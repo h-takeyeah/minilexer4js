@@ -26,4 +26,5 @@ var sourceCodes = []string{
 	"falseeeeee",
 	"true\naaa",
 	"にほんご",
+	`124 "one two four"`,
 }

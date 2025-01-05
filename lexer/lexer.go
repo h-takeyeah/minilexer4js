@@ -47,11 +47,13 @@ func (lex *Lexer) readNextToken() Kind {
 	r := lex.runes[lex.pos]
 	if r <= 255 {
 		switch r {
+		case '1', '2', '3', '4', '5', '6', '7':
+			return lex.readDecimalDigitsAfterFirstDigit()
 		case '"', '\'':
 			return lex.readStringLiteral()
 		case 'f', 't':
 			return lex.handleBooleanLiteral()
-		case '\n', '\r', '\t':
+		case '\n', '\r', '\t', ' ':
 			lex.advanceN(1)
 			return SKIP
 		}
