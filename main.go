@@ -29,4 +29,5 @@ var sourceCodes = []string{
 	`124 "one two four"`,
 	"[]",
 	`["hey yo", "what's up?"]`,
+	"3in in3 345",
 }
