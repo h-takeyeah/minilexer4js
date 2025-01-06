@@ -30,4 +30,7 @@ var sourceCodes = []string{
 	"[]",
 	`["hey yo", "what's up?"]`,
 	"3in in3 345",
+	"{key:1}",
+	`{parent:{child:["item1","item2","item3",100]}}`,
+	`{root:{nodes:[{id:"a",value:"A"},{id:"b",value:"B"}],edge:2}}`,
 }

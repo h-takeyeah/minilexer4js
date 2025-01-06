@@ -60,6 +60,15 @@ func (lex *Lexer) readNextToken() Kind {
 		case ']':
 			lex.advanceN(1)
 			return R_BRACK
+		case '{':
+			lex.advanceN(1)
+			return L_CURLY
+		case '}':
+			lex.advanceN(1)
+			return R_CURLY
+		case ':':
+			lex.advanceN(1)
+			return COLON
 		case 'f', 't':
 			return lex.handleBooleanLiteral()
 		case '\n', '\r', '\t', ' ':
