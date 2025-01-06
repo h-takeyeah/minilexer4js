@@ -51,6 +51,15 @@ func (lex *Lexer) readNextToken() Kind {
 			return lex.readDecimalDigitsAfterFirstDigit()
 		case '"', '\'':
 			return lex.readStringLiteral()
+		case ',':
+			lex.advanceN(1)
+			return COMMA
+		case '[':
+			lex.advanceN(1)
+			return L_BRACK
+		case ']':
+			lex.advanceN(1)
+			return R_BRACK
 		case 'f', 't':
 			return lex.handleBooleanLiteral()
 		case '\n', '\r', '\t', ' ':
