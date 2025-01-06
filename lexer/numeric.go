@@ -20,7 +20,7 @@ func (lex *Lexer) checkAfterNumericLiteral(kind Kind) Kind {
 	if lex.pos == lex.end {
 		return kind
 	}
-	lex.advanceN(1)
+
 	nextByte := lex.runes[lex.pos]
 	if !isIdentifierContinue(nextByte) {
 		return kind
